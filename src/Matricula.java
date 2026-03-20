@@ -1,5 +1,8 @@
 public class Matricula extends Alumno {
-
+    /**
+     * Clase Matricula
+     * @see Alumno
+     */
     private Alumno alumno;
     private Asignatura asignatura;
     private Profesor profesor;
@@ -21,6 +24,9 @@ public class Matricula extends Alumno {
         super();
     }
 
+    /**
+     * muestra los alumnos matriculados
+     */
     public void mostrar() {
         System.out.println(alumno.getNombre() + " - " +
                 asignatura.getNombre() + " - " +
