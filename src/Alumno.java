@@ -12,6 +12,10 @@ public class Alumno {
         this.matriculas = new ArrayList<>();
     }
 
+    public Alumno() {
+
+    }
+
     public void matricular(Matricula m) {
         matriculas.add(m);
     }

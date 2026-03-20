@@ -17,6 +17,10 @@ public class Matricula extends Alumno {
         super(a.getNombre(), a.getEdad());
     }
 
+    public Matricula() {
+        super();
+    }
+
     public void mostrar() {
         System.out.println(alumno.getNombre() + " - " +
                 asignatura.getNombre() + " - " +

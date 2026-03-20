@@ -1,11 +1,21 @@
 import java.util.ArrayList;
 
-public class GestorMatriculas {
+public class GestorMatriculas extends Matricula {
 
     private ArrayList<Matricula> matriculas;
 
+    public GestorMatriculas(String nombre, int edad, Alumno alumno, Asignatura asignatura, Profesor profesor, double nota, ArrayList<Matricula> matriculas) {
+        super(nombre, edad, alumno, asignatura, profesor, nota);
+        this.matriculas = matriculas;
+    }
+
+    public GestorMatriculas(Alumno a, Asignatura as, Profesor p, double nota, ArrayList<Matricula> matriculas) {
+        super(a, as, p, nota);
+        this.matriculas = matriculas;
+    }
+
     public GestorMatriculas() {
-        matriculas = new ArrayList<>();
+        super();
     }
 
     public void crearMatricula(Alumno a, Asignatura as, Profesor p, double nota) {
