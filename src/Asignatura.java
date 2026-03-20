@@ -1,8 +1,12 @@
 public class Asignatura {
 
-    public String nombre;
+    private String nombre;
 
     public Asignatura(String nombre) {
         this.nombre = nombre;
+    }
+
+    public String getNombre() {
+        return nombre;
     }
 }

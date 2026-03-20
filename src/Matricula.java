@@ -1,20 +1,59 @@
-public class Matricula {
+public class Matricula extends Alumno {
 
-    public Alumno alumno;
-    public Asignatura asignatura;
-    public Profesor profesor;
-    public double nota;
+    private Alumno alumno;
+    private Asignatura asignatura;
+    private Profesor profesor;
+    private double nota;
 
-    public Matricula(Alumno alumno, Asignatura asignatura, Profesor profesor, double nota) {
+    public Matricula(String nombre, int edad, Alumno alumno, Asignatura asignatura, Profesor profesor, double nota) {
+        super(nombre, edad);
         this.alumno = alumno;
         this.asignatura = asignatura;
         this.profesor = profesor;
         this.nota = nota;
     }
 
-    public void mostrar() {
-        System.out.println(alumno.nombre + " - " +
-                asignatura.nombre + " - " +
-                profesor.nombre + " - Nota: " + nota);
+    public Matricula(Alumno a, Asignatura as, Profesor p, double nota) {
+        super(a.getNombre(), a.getEdad());
     }
+
+    public void mostrar() {
+        System.out.println(alumno.getNombre() + " - " +
+                asignatura.getNombre() + " - " +
+                profesor.getNombre() + " - Nota: " + nota);
+    }
+
+    public Alumno getAlumno() {
+        return alumno;
+    }
+
+    public Profesor getProfesor() {
+        return profesor;
+    }
+
+    public Asignatura getAsignatura() {
+        return asignatura;
+    }
+
+    public double getNota() {
+        return nota;
+    }
+
+    public void setAlumno(Alumno alumno) {
+        this.alumno = alumno;
+    }
+
+    public void setAsignatura(Asignatura asignatura) {
+        this.asignatura = asignatura;
+    }
+
+    public void setProfesor(Profesor profesor) {
+        this.profesor = profesor;
+    }
+
+    public void setNota(double nota) {
+        this.nota = nota;
+    }
+
+
 }
