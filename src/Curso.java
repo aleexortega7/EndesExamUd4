@@ -29,16 +29,28 @@ public class Curso {
     public void mostrarTodo() {
         System.out.println("CURSO: " + nombre);
 
-        for (Alumno a : alumnos) {
-            System.out.println("Alumno: " + a.getNombre());
-        }
+        mostrarAlumnos();
 
+        mostrarAsignatura();
+
+        mostrarProfesor();
+    }
+
+    private void mostrarProfesor() {
+        for (Profesor p : profesores) {
+            System.out.println("Profesor: " + p.getNombre());
+        }
+    }
+
+    private void mostrarAsignatura() {
         for (Asignatura as : asignaturas) {
             System.out.println("Asignatura: " + as.getNombre());
         }
+    }
 
-        for (Profesor p : profesores) {
-            System.out.println("Profesor: " + p.getNombre());
+    private void mostrarAlumnos() {
+        for (Alumno a : alumnos) {
+            System.out.println("Alumno: " + a.getNombre());
         }
     }
 

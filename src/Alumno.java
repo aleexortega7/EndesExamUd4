@@ -33,13 +33,18 @@ public class Alumno {
     public double calcularMedia() {
         double suma = 0;
 
-        for (Matricula m : matriculas) {
-            suma += m.getNota();
-        }
+        suma = SumaNotas(suma);
 
         if (matriculas.size() == 0) return 0;
 
         return suma / matriculas.size();
+    }
+
+    private double SumaNotas(double suma) {
+        for (Matricula m : matriculas) {
+            suma += m.getNota();
+        }
+        return suma;
     }
 
     public String getNombre() {

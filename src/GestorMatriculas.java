@@ -20,9 +20,7 @@ public class GestorMatriculas extends Matricula {
 
     public void crearMatricula(Alumno a, Asignatura as, Profesor p, double nota) {
 
-        if (nota < 0) {
-            nota = 0;
-        }
+        nota = getNota(nota);
 
         Matricula m = new Matricula(a, as, p, nota);
 
@@ -31,7 +29,18 @@ public class GestorMatriculas extends Matricula {
         a.matricular(m);
     }
 
+    private static double getNota(double nota) {
+        if (nota < 0) {
+            nota = 0;
+        }
+        return nota;
+    }
+
     public void mostrarTodas() {
+        Mostrar();
+    }
+
+    private void Mostrar() {
         for (Matricula m : matriculas) {
             System.out.println(
                 m.getAlumno().getNombre() + " - " +
@@ -51,6 +60,10 @@ public class GestorMatriculas extends Matricula {
     }
 
     public void subirNotaTodos(double puntos) {
+        subir(puntos);
+    }
+
+    private void subir(double puntos) {
         for (Matricula m : matriculas) {
             m.setNota(m.getNota() + puntos);
 
@@ -63,12 +76,21 @@ public class GestorMatriculas extends Matricula {
     public double mediaGlobal() {
         double suma = 0;
 
+        suma = SumaNotas(suma);
+
+        if (ComprobadorTamaño()) return 0;
+
+        return suma / matriculas.size();
+    }
+
+    private boolean ComprobadorTamaño() {
+        return matriculas.size() == 0;
+    }
+
+    private double SumaNotas(double suma) {
         for (Matricula m : matriculas) {
             suma += m.getNota();
         }
-
-        if (matriculas.size() == 0) return 0;
-
-        return suma / matriculas.size();
+        return suma;
     }
 }
